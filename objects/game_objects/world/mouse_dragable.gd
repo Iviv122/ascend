@@ -1,19 +1,36 @@
-extends CharacterBody2D
+extends RigidBody2D
 
 @export var speed: float = 10.0
+@export var gravityScale: bool = false
+
 @export var xAxis: bool = true
 @export var yAxis: bool = true
 
+var listen : bool = false
+var drag : bool = false
+
+var w : float = 0
+var dir : Vector2
+
+func on_mouse_enter():
+	listen = true
+func on_mouse_exit():
+	listen = false
+
 func _ready() -> void:
 	input_pickable = true
-	input_event.connect(_on_character_input_event)
+	gravity_scale = 0
+	mouse_entered.connect(on_mouse_enter)
+	mouse_exited.connect(on_mouse_exit)
 
-func _on_character_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		velocity = event.relative * speed
-		velocity.y *= int(yAxis)
-		velocity.x *= int(xAxis)
-		print(velocity)
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion && Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) && listen:
+		drag = true
+
+	if !Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		drag = false
 
 func _physics_process(delta: float) -> void:
-	move_and_slide()
+	if drag:
+		dir = get_global_mouse_position() - global_position
+	constant_force = dir.normalized()*speed*int(drag)
