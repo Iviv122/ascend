@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://ckqhyqouubvbe"]
+
+[ext_resource type="Script" uid="uid://cu0fs2pot3d63" path="res://objects/game_objects/world/mouse_dragable.gd" id="1_yqorp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g36xy"]
+size = Vector2(397.5, 20)
+
+[sub_resource type="Gradient" id="Gradient_ukcvp"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gxdlg"]
+gradient = SubResource("Gradient_ukcvp")
+width = 60
+height = 60
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pkisx"]
+size = Vector2(60, 60)
+
+[node name="Node2D" type="Node2D" unique_id=2119963201]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=153220639]
+position = Vector2(55.5, 0)
+zoom = Vector2(1.615, 1.615)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=417152035]
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=268799534]
+position = Vector2(317, -12)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_g36xy")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=737813011]
+position = Vector2(-67, -15)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_g36xy")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=243262822]
+position = Vector2(122, 175)
+shape = SubResource("RectangleShape2D_g36xy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1102626621]
+position = Vector2(122, -202)
+shape = SubResource("RectangleShape2D_g36xy")
+
+[node name="DraggableBody" type="CharacterBody2D" parent="." unique_id=997621558]
+motion_mode = 1
+script = ExtResource("1_yqorp")
+
+[node name="Sprite2D" type="Sprite2D" parent="DraggableBody" unique_id=1810966382]
+texture = SubResource("GradientTexture2D_gxdlg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DraggableBody" unique_id=816320072]
+shape = SubResource("RectangleShape2D_pkisx")
