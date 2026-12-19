@@ -2,8 +2,6 @@ extends Dragable
 class_name MouseDragable
 
 @export var speed: float = 10.0
-@export var gravityScale: bool = false
-
 
 var listen : bool = false
 var drag : bool = false
@@ -16,9 +14,7 @@ func on_mouse_enter():
 func on_mouse_exit():
 	listen = false
 
-func _ready() -> void:
-	input_pickable = true
-	gravity_scale = 0
+func _on_ready() -> void:
 	mouse_entered.connect(on_mouse_enter)
 	mouse_exited.connect(on_mouse_exit)
 
