@@ -1,97 +1,72 @@
-[gd_scene format=3 uid="uid://ckqhyqouubvbe"]
+[gd_scene format=3 uid="uid://c1qj5w8o3envc"]
 
-[ext_resource type="Script" uid="uid://6htg5bvscqut" path="res://objects/game_objects/world/dragable.gd" id="1_2wh52"]
-[ext_resource type="Script" uid="uid://cu0fs2pot3d63" path="res://objects/game_objects/world/mouse_dragable.gd" id="1_yqorp"]
-[ext_resource type="Script" uid="uid://kl1e4wp3d7g2" path="res://objects/game_objects/player/move.gd" id="2_0ykhv"]
+[ext_resource type="Shader" uid="uid://dqwqpr0uhh3xb" path="res://shaders/rotate.gdshader" id="1_0ykhv"]
+[ext_resource type="Script" uid="uid://cec6grwnqqax6" path="res://objects/ui/test_click.gd" id="1_2wh52"]
+[ext_resource type="ArrayMesh" uid="uid://bc5jy51d7oedi" path="res://ascend_art/SpiralLadder.obj" id="1_yqorp"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g36xy"]
-size = Vector2(397.5, 20)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2wh52"]
+render_priority = 0
+shader = ExtResource("1_0ykhv")
+shader_parameter/rotation_speed = Vector3(0, 1, 0)
 
-[sub_resource type="Gradient" id="Gradient_ukcvp"]
-offsets = PackedFloat32Array(0.006024096, 1)
+[sub_resource type="Environment" id="Environment_0ykhv"]
+fog_enabled = true
+fog_light_color = Color(0.9620525, 1.540184e-05, 0.6416286, 1)
+fog_light_energy = 0.0
+fog_density = 0.2985
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_gxdlg"]
-gradient = SubResource("Gradient_ukcvp")
-width = 60
-height = 60
-fill_from = Vector2(0.1521739, 0)
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_2wh52"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pkisx"]
-size = Vector2(60, 60)
+[sub_resource type="Compositor" id="Compositor_ow34m"]
 
-[sub_resource type="Gradient" id="Gradient_yqorp"]
-offsets = PackedFloat32Array(0.006024096, 1)
-colors = PackedColorArray(1, 0, 0, 1, 1, 1, 1, 1)
+[node name="MainMenu" type="Node3D" unique_id=626665076]
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_0ykhv"]
-gradient = SubResource("Gradient_yqorp")
-width = 60
-height = 60
-fill_from = Vector2(1, 0)
+[node name="Control" type="Control" parent="." unique_id=807524270]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 1
+mouse_default_cursor_shape = 1
 
-[node name="Node2D" type="Node2D" unique_id=2119963201]
+[node name="HBoxContainer" type="VBoxContainer" parent="Control" unique_id=1671373187]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 972.0
+offset_top = 253.5
+offset_right = 1112.0
+offset_bottom = 354.5
+grow_horizontal = 0
+grow_vertical = 2
+alignment = 2
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=153220639]
-zoom = Vector2(1.615, 1.615)
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=417152035]
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=268799534]
-position = Vector2(317, -12)
-rotation = 1.5707964
-shape = SubResource("RectangleShape2D_g36xy")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=737813011]
-position = Vector2(-67, -15)
-rotation = 1.5707964
-shape = SubResource("RectangleShape2D_g36xy")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=243262822]
-position = Vector2(122, 175)
-shape = SubResource("RectangleShape2D_g36xy")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1102626621]
-position = Vector2(122, -202)
-shape = SubResource("RectangleShape2D_g36xy")
-
-[node name="DraggableBody" type="RigidBody2D" parent="." unique_id=1387954603]
-mass = 10.0
-gravity_scale = 0.0
-can_sleep = false
+[node name="Button" type="Button" parent="Control/HBoxContainer" unique_id=444691703]
+layout_mode = 2
+text = "Play"
 script = ExtResource("1_2wh52")
-xAxis = false
-metadata/_custom_type_script = "uid://6htg5bvscqut"
 
-[node name="Sprite2D" type="Sprite2D" parent="DraggableBody" unique_id=1810966382]
-texture = SubResource("GradientTexture2D_gxdlg")
+[node name="Button2" type="Button" parent="Control/HBoxContainer" unique_id=65100894]
+layout_mode = 2
+text = "Settings"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DraggableBody" unique_id=816320072]
-shape = SubResource("RectangleShape2D_pkisx")
+[node name="Button3" type="Button" parent="Control/HBoxContainer" unique_id=1841106070]
+layout_mode = 2
+text = "Exit"
 
-[node name="DraggableBody2" type="RigidBody2D" parent="." unique_id=491521876]
-position = Vector2(69, -1)
-mass = 0.051
-gravity_scale = 0.0
-script = ExtResource("1_yqorp")
-speed = 50.0
-yAxis = false
-metadata/_custom_type_script = "uid://cu0fs2pot3d63"
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1875008573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.514797, 0.5272717)
 
-[node name="Sprite2D" type="Sprite2D" parent="DraggableBody2" unique_id=1727589025]
-texture = SubResource("GradientTexture2D_gxdlg")
+[node name="SpiralLadder" type="MeshInstance3D" parent="." unique_id=1694073451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8565292, -18.891092, -10.387108)
+material_override = SubResource("ShaderMaterial_2wh52")
+mesh = ExtResource("1_yqorp")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DraggableBody2" unique_id=510448640]
-shape = SubResource("RectangleShape2D_pkisx")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=335201064]
+environment = SubResource("Environment_0ykhv")
+camera_attributes = SubResource("CameraAttributesPractical_2wh52")
+compositor = SubResource("Compositor_ow34m")
 
-[node name="PlayerBody" type="CharacterBody2D" parent="." unique_id=1077957880]
-position = Vector2(198, 0)
-collision_priority = 2.0
-motion_mode = 1
-script = ExtResource("2_0ykhv")
-speed = 200.0
-
-[node name="Sprite2D" type="Sprite2D" parent="PlayerBody" unique_id=1719643828]
-texture = SubResource("GradientTexture2D_0ykhv")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerBody" unique_id=814459864]
-shape = SubResource("RectangleShape2D_pkisx")
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1339736306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1072326, 0, -5.576006)

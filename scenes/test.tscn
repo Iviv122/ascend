@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://ckqhyqouubvbe"]
+
+[ext_resource type="Script" uid="uid://6htg5bvscqut" path="res://objects/game_objects/world/dragable.gd" id="1_iyx0m"]
+[ext_resource type="Script" uid="uid://cu0fs2pot3d63" path="res://objects/game_objects/world/mouse_dragable.gd" id="2_74lek"]
+[ext_resource type="Script" uid="uid://kl1e4wp3d7g2" path="res://objects/game_objects/player/move.gd" id="3_j5jx5"]
+[ext_resource type="Script" uid="uid://cec6grwnqqax6" path="res://objects/ui/test_click.gd" id="4_74lek"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g36xy"]
+size = Vector2(397.5, 20)
+
+[sub_resource type="Gradient" id="Gradient_ukcvp"]
+offsets = PackedFloat32Array(0.006024096, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gxdlg"]
+gradient = SubResource("Gradient_ukcvp")
+width = 60
+height = 60
+fill_from = Vector2(0.1521739, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pkisx"]
+size = Vector2(60, 60)
+
+[sub_resource type="Gradient" id="Gradient_yqorp"]
+offsets = PackedFloat32Array(0.006024096, 1)
+colors = PackedColorArray(1, 0, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0ykhv"]
+gradient = SubResource("Gradient_yqorp")
+width = 60
+height = 60
+fill_from = Vector2(1, 0)
+
+[node name="Node2D" type="Node2D" unique_id=2119963201]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=153220639]
+zoom = Vector2(1.615, 1.615)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=417152035]
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=268799534]
+position = Vector2(317, -12)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_g36xy")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=737813011]
+position = Vector2(-67, -15)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_g36xy")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=243262822]
+position = Vector2(122, 175)
+shape = SubResource("RectangleShape2D_g36xy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1102626621]
+position = Vector2(122, -202)
+shape = SubResource("RectangleShape2D_g36xy")
+
+[node name="DraggableBody" type="RigidBody2D" parent="." unique_id=1387954603]
+mass = 10.0
+gravity_scale = 0.0
+can_sleep = false
+script = ExtResource("1_iyx0m")
+xAxis = false
+metadata/_custom_type_script = "uid://6htg5bvscqut"
+
+[node name="Sprite2D" type="Sprite2D" parent="DraggableBody" unique_id=1810966382]
+texture = SubResource("GradientTexture2D_gxdlg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DraggableBody" unique_id=816320072]
+shape = SubResource("RectangleShape2D_pkisx")
+
+[node name="DraggableBody2" type="RigidBody2D" parent="." unique_id=491521876]
+position = Vector2(69, -1)
+mass = 0.051
+gravity_scale = 0.0
+script = ExtResource("2_74lek")
+speed = 100.0
+xAxis = false
+gravityScale = true
+metadata/_custom_type_script = "uid://cu0fs2pot3d63"
+
+[node name="Sprite2D" type="Sprite2D" parent="DraggableBody2" unique_id=1727589025]
+texture = SubResource("GradientTexture2D_gxdlg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DraggableBody2" unique_id=510448640]
+shape = SubResource("RectangleShape2D_pkisx")
+
+[node name="PlayerBody" type="CharacterBody2D" parent="." unique_id=1077957880]
+position = Vector2(198, 0)
+collision_priority = 2.0
+motion_mode = 1
+script = ExtResource("3_j5jx5")
+speed = 200.0
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerBody" unique_id=1719643828]
+texture = SubResource("GradientTexture2D_0ykhv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerBody" unique_id=814459864]
+shape = SubResource("RectangleShape2D_pkisx")
+
+[node name="Control" type="CanvasLayer" parent="." unique_id=1534474596]
+
+[node name="HBoxContainer" type="VBoxContainer" parent="Control" unique_id=829971006]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -1152.0
+offset_top = -324.0
+offset_right = -1082.0
+offset_bottom = -223.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 2
+alignment = 2
+
+[node name="Button" type="Button" parent="Control/HBoxContainer" unique_id=464167287]
+layout_mode = 2
+text = "Play"
+script = ExtResource("4_74lek")
+
+[node name="Button2" type="Button" parent="Control/HBoxContainer" unique_id=769479162]
+layout_mode = 2
+text = "Settings"
+
+[node name="Button3" type="Button" parent="Control/HBoxContainer" unique_id=180111994]
+layout_mode = 2
+text = "Exit"
