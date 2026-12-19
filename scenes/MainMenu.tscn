@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ckqhyqouubvbe"]
 
+[ext_resource type="Script" uid="uid://6htg5bvscqut" path="res://objects/game_objects/world/dragable.gd" id="1_2wh52"]
 [ext_resource type="Script" uid="uid://cu0fs2pot3d63" path="res://objects/game_objects/world/mouse_dragable.gd" id="1_yqorp"]
 [ext_resource type="Script" uid="uid://kl1e4wp3d7g2" path="res://objects/game_objects/player/move.gd" id="2_0ykhv"]
 
@@ -53,12 +54,13 @@ shape = SubResource("RectangleShape2D_g36xy")
 position = Vector2(122, -202)
 shape = SubResource("RectangleShape2D_g36xy")
 
-[node name="DraggableBody" type="RigidBody2D" parent="." unique_id=721565912]
+[node name="DraggableBody" type="RigidBody2D" parent="." unique_id=1387954603]
 mass = 10.0
 gravity_scale = 0.0
 can_sleep = false
-script = ExtResource("1_yqorp")
-speed = 1000.0
+script = ExtResource("1_2wh52")
+xAxis = false
+metadata/_custom_type_script = "uid://6htg5bvscqut"
 
 [node name="Sprite2D" type="Sprite2D" parent="DraggableBody" unique_id=1810966382]
 texture = SubResource("GradientTexture2D_gxdlg")
@@ -66,10 +68,14 @@ texture = SubResource("GradientTexture2D_gxdlg")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DraggableBody" unique_id=816320072]
 shape = SubResource("RectangleShape2D_pkisx")
 
-[node name="DraggableBody2" type="RigidBody2D" parent="." unique_id=1258131394]
+[node name="DraggableBody2" type="RigidBody2D" parent="." unique_id=491521876]
+position = Vector2(69, -1)
 mass = 0.051
 gravity_scale = 0.0
 script = ExtResource("1_yqorp")
+speed = 50.0
+yAxis = false
+metadata/_custom_type_script = "uid://cu0fs2pot3d63"
 
 [node name="Sprite2D" type="Sprite2D" parent="DraggableBody2" unique_id=1727589025]
 texture = SubResource("GradientTexture2D_gxdlg")

@@ -1,10 +1,9 @@
-extends RigidBody2D
+extends Dragable
+class_name MouseDragable
 
 @export var speed: float = 10.0
 @export var gravityScale: bool = false
 
-@export var xAxis: bool = true
-@export var yAxis: bool = true
 
 var listen : bool = false
 var drag : bool = false
@@ -34,3 +33,5 @@ func _physics_process(delta: float) -> void:
 	if drag:
 		dir = get_global_mouse_position() - global_position
 	constant_force = dir.normalized()*speed*int(drag)
+	constant_force.y *= int(yAxis)
+	constant_force.x *= int(xAxis)

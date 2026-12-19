@@ -32,6 +32,6 @@ func _physics_process(delta: float) -> void:
 	var c := move_and_collide(velocity * delta)
 	if c:
 		velocity = velocity.slide(c.get_normal())
-		if c.get_collider() is RigidBody2D:
-			c.get_collider().apply_central_impulse(-c.get_normal())
+		if c.get_collider() is Dragable:
+			c.get_collider().push(-c.get_normal())
 	move_and_slide()
